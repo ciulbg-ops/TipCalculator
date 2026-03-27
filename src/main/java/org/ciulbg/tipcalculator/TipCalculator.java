@@ -1,4 +1,6 @@
-package org.ciulbg.tipcalculator;// Fig. 12.19: TipCalculator.java
+package org.ciulbg.tipcalculator;
+
+// Fig. 12.19: TipCalculator.java
 // Main application class that loads and displays the Tip Calculator's GUI.
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

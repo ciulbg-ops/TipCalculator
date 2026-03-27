@@ -1,4 +1,6 @@
-package org.ciulbg.tipcalculator;// TipCalculatorController.java
+package org.ciulbg.tipcalculator;
+
+// TipCalculatorController.java
 // Controller that handles calculateButton and tipPercentageSlider events
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -38,7 +40,7 @@ public class TipCalculatorController {
 
    // calculates and displays the tip and total amounts
    @FXML
-   private void calculateButtonPressed(ActionEvent event) {
+   private void calculateTip() {
       try {
          BigDecimal amount = new BigDecimal(amountTextField.getText());
          BigDecimal tip = amount.multiply(tipPercentage);
@@ -58,7 +60,10 @@ public class TipCalculatorController {
    public void initialize() {
       // 0-4 rounds down, 5-9 rounds up 
       currency.setRoundingMode(RoundingMode.HALF_UP);
-      
+
+	  //Bind tip percentage label to tip percentage slider value
+	   tipPercentageLabel.textProperty().bind(tipPercentageSlider.valueProperty().asString("%.0f").concat("%"));
+
       // listener for changes to tipPercentageSlider's value
       tipPercentageSlider.valueProperty().addListener(
          new ChangeListener<Number>() {
@@ -67,10 +72,25 @@ public class TipCalculatorController {
                Number oldValue, Number newValue) {
                tipPercentage = 
                   BigDecimal.valueOf(newValue.intValue() / 100.0);
-               tipPercentageLabel.setText(percent.format(tipPercentage));
+
+			   //Calculate and display tip
+				calculateTip();
             }
          }
       );
+
+	  //Listen for changes to bill amount
+	  amountTextField.textProperty().addListener(
+			  new ChangeListener<String>()
+			  {
+				  @Override
+				  public void changed(ObservableValue<? extends String> observableValue, String s, String t1)
+				  {
+					  //Calculate and display tip
+					  calculateTip();
+				  }
+			  }
+	  );
    }
 }
 
